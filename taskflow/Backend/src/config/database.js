@@ -15,3 +15,8 @@ export const categoriasFile = fileURLToPath(
 export const conquistasFile = fileURLToPath(
     new URL("../../ArmazenamentoDados/conquistas.JSON", import.meta.url)
 );
+
+// Caminho do arquivo de progresso do jogador
+export const progressoFile = fileURLToPath(
+    new URL("../../ArmazenamentoDados/progresso.JSON", import.meta.url)
+);

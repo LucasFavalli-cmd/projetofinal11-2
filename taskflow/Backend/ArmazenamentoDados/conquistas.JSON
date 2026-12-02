@@ -1,1 +1,46 @@
-[]
+[
+    {
+        "id": "primeiro-passo",
+        "nome": "Primeiro passo",
+        "descricao": "Conclua sua primeira missão.",
+        "metaTarefas": 1,
+        "recompensaXP": 50,
+        "raridade": "bronze",
+        "cor": "#CD7F32",
+        "desbloqueada": true,
+        "dataDesbloqueio": "2026-12-02T16:39:45.434Z"
+    },
+    {
+        "id": "persistencia",
+        "nome": "Persistência",
+        "descricao": "Conclua cinco missões.",
+        "metaTarefas": 5,
+        "recompensaXP": 100,
+        "raridade": "prata",
+        "cor": "#C0C0C0",
+        "desbloqueada": true,
+        "dataDesbloqueio": "2026-12-02T17:19:54.323Z"
+    },
+    {
+        "id": "mestre-das-missoes",
+        "nome": "Mestre das missões",
+        "descricao": "Conclua dez missões.",
+        "metaTarefas": 10,
+        "recompensaXP": 200,
+        "raridade": "ouro",
+        "cor": "#FFD700",
+        "desbloqueada": false,
+        "dataDesbloqueio": null
+    },
+    {
+        "id": "lenda-do-taskflow",
+        "nome": "Lenda do TaskFlow",
+        "descricao": "Conclua vinte e cinco missões.",
+        "metaTarefas": 25,
+        "recompensaXP": 500,
+        "raridade": "lendario",
+        "cor": "#943DFF",
+        "desbloqueada": false,
+        "dataDesbloqueio": null
+    }
+]

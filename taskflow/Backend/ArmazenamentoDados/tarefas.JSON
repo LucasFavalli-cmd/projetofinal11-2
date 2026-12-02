@@ -1,2 +1,51 @@
-[]
-
+[
+    {
+        "id": 1796216460540,
+        "titulo": "Minha primeira missão",
+        "descricao": "Testar a edição no TaskFlow",
+        "concluida": false
+    },
+    {
+        "id": 1796229376101,
+        "titulo": "Missão de teste do sistema XP",
+        "descricao": "Verificar pontuação e desbloqueio do primeiro troféu",
+        "concluida": true
+    },
+    {
+        "id": 1796229579801,
+        "titulo": "Teste de recompensa corrigido",
+        "descricao": "Verificar se o XP está funcionando",
+        "concluida": true
+    },
+    {
+        "id": 1796230807912,
+        "titulo": "Teste de evolução - missão 1",
+        "descricao": "Verificar o acúmulo de XP",
+        "concluida": true
+    },
+    {
+        "id": 1796230816709,
+        "titulo": "Teste de evolução - missão 2",
+        "descricao": "Verificar o bônus do nível 2",
+        "concluida": true
+    },
+    {
+        "id": 1796231853289,
+        "titulo": "Teste de evolução - missão 4",
+        "descricao": "Verificar se o nível permanece igual antes do quinto troféu",
+        "concluida": true
+    },
+    {
+        "id": 1796231979840,
+        "titulo": "Teste de evolução - missão 5",
+        "descricao": "Verificar o desbloqueio do troféu Persistência",
+        "concluida": true
+    },
+    {
+        "id": 1796233384732,
+        "titulo": "Estudar JavaScript",
+        "descricao": "Revisar funções e arrays",
+        "concluida": true,
+        "categoriaId": null
+    }
+]
