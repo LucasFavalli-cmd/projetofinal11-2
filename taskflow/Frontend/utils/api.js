@@ -19,15 +19,30 @@ async function request(path, options = {}) {
     ? await response.json()
     : await response.text()
 
-  if (!response.ok) {
-    const message = body && typeof body === 'object'
-      ? (body.mensagem || body.message || 'Não foi possível concluir a solicitação.')
-      : (body || 'Não foi possível concluir a solicitação.')
-    throw new Error(message)
-  }
 
-  return body
+if (!response.ok) {
+  const message = body && typeof body === 'object'
+    ? (
+        body.mensagem ||
+        body.message ||
+        body.erro ||
+        body.error ||
+        body.detail ||
+        JSON.stringify(body)
+      )
+    : (body || 'Resposta vazia do servidor.')
+
+  console.error('Erro na API:', {
+    caminho: path,
+    status: response.status,
+    resposta: body
+  })
+
+  throw new Error(
+    `Erro HTTP ${response.status}: ${message}`
+  )
 }
+
 
 // Estas rotas correspondem às rotas que já existem no Express da equipe.
 export const api = {
