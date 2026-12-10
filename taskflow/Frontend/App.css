@@ -2109,3 +2109,80 @@ body.light .sidebar {
     transform: none;
   }
 }
+
+
+/* ==========================================
+    COIRRIGIR O TRECO GRUDADO LA EM CIMA
+   ========================================== */
+
+@media (min-width: 901px) {
+
+  /* Grade principal: apresentação à esquerda e
+     formulário à direita */
+  .welcome-container.auth-open {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(380px, 485px);
+    grid-template-rows: minmax(0, 1fr);
+
+    align-items: center;
+    gap: clamp(24px, 4vw, 72px);
+
+    height: calc(100% - 62px);
+    padding: 30px 5vw;
+  }
+
+  /* O espaço do cavaleiro não deve ocupar uma
+     coluna da grade */
+  .welcome-container.auth-open .welcome-left {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Apresentação à esquerda */
+  .welcome-container.auth-open .welcome-hero {
+    grid-column: 1;
+    grid-row: 1;
+
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 760px;
+    margin: 0;
+    text-align: left;
+  }
+
+  .welcome-container.auth-open .title-pixel,
+  .welcome-container.auth-open .subtitle-modern {
+    margin-left: 0;
+  }
+
+  .welcome-container.auth-open .benefits-section {
+    justify-content: flex-start;
+  }
+
+  /* Formulário à direita */
+  .welcome-container.auth-open .auth-card {
+    grid-column: 2;
+    grid-row: 1;
+
+    position: relative;
+    top: auto;
+    right: auto;
+
+    justify-self: end;
+    align-self: center;
+
+    width: 100%;
+    max-width: 485px;
+    margin: 0;
+
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
