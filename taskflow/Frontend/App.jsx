@@ -236,14 +236,13 @@ export default function App() {
           <TopBar
             activePage={pagina}
             progresso={dados.progresso}
-            conquistas={dados.conquistas}
             userName={nome}
             onToggleMenu={() => setMenuAberto(open => !open)}
             onOpenSettings={() => setSettingsOpen(true)}
             onLogout={() => { setEntrou(false); setMenuAberto(false) }}
           />
           <main className="main-content" id="mainContent">
-            {dados.erroApi && <div className="api-alert" role="alert"><div><strong>Não foi possível conversar com o servidor.</strong><span>{dados.erroApi}</span><small>Confira se o backend está rodando em localhost:3000.</small></div><button type="button" className="btn-secondary" onClick={() => dados.atualizarDados().catch(erro => notificar(erro.message, 'error'))}>Tentar novamente</button></div>}
+            {dados.erroApi && <div className="api-alert" role="alert"><div><strong>Não foi possível conversar com o servidor.</strong><span>{dados.erroApi}</span><small>Em produção, confira VITE_API_BASE no Vercel; localmente, inicie o backend na porta 3000.</small></div><button type="button" className="btn-secondary" onClick={() => dados.atualizarDados().catch(erro => notificar(erro.message, 'error'))}>Tentar novamente</button></div>}
             {dados.carregando ? <div className="empty-state api-loading"><span className="loading-orb" /><p>Carregando sua jornada...</p></div> : <>
               {pagina === 'dashboard' && <Dashboard tarefas={dados.tarefas} categorias={dados.categorias} dashboard={dados.dashboard} progresso={dados.progresso} onToggle={tarefa => alterarStatus(tarefa, tarefa.status === 'concluida' ? 'pendente' : 'concluida')} onStart={tarefa => alterarStatus(tarefa, 'andamento')} onEdit={abrirEdicaoMissao} onDelete={confirmarExclusaoMissao} />}
               {pagina === 'missoes' && <Missoes tarefas={dados.tarefas} categorias={dados.categorias} dashboard={dados.dashboard} onCreate={abrirCriacaoMissao} onToggle={tarefa => alterarStatus(tarefa, tarefa.status === 'concluida' ? 'pendente' : 'concluida')} onStart={tarefa => alterarStatus(tarefa, 'andamento')} onEdit={abrirEdicaoMissao} onDelete={confirmarExclusaoMissao} />}

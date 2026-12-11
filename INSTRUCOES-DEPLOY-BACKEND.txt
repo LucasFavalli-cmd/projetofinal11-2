@@ -1,0 +1,54 @@
+TASKFLOW — CONFIGURAÇÃO DO BACKEND E DA PROGRESSÃO DE XP
+
+1) POR QUE O SITE ESTAVA DANDO HTTP 404
+O frontend está publicado no Vercel, mas as rotas Express (/api/tarefas, /api/conquistas,
+/api/dashboard etc.) não são publicadas automaticamente junto com o site Vite.
+O backend precisa ser publicado como um serviço Node.js separado.
+
+2) CONFIGURAÇÃO DO SERVIÇO DO BACKEND
+Use um serviço de hospedagem que execute Node.js e permita armazenamento persistente
+(disco persistente ou banco de dados). Configure o projeto apontando para:
+
+  Root Directory: taskflow/Backend
+  Install Command: npm install
+  Start Command: npm start
+
+O backend agora respeita a porta definida pela variável PORT do provedor.
+Depois de publicar, teste a URL base do serviço (deve responder "API do TaskFlow funcionando!")
+e também:
+  /api/conquistas
+  /api/dashboard/progresso
+
+IMPORTANTE SOBRE OS DADOS:
+Este backend atualmente grava tarefas, categorias, conquistas e progresso em arquivos JSON
+na pasta taskflow/Backend/ArmazenamentoDados. O provedor precisa manter essa pasta em disco
+persistente. Em hospedagem com sistema de arquivos temporário, as alterações podem sumir
+após reinicializações ou novos deploys. Para persistência garantida, será necessário usar
+um volume persistente ou migrar os dados para um banco de dados.
+
+3) CONFIGURAÇÃO DO FRONTEND NO VERCEL
+No projeto do frontend, abra Settings > Environment Variables e crie:
+
+  Name: VITE_API_BASE
+  Value: https://SEU-BACKEND-PUBLICO/api
+
+Use a URL pública real do backend, terminando em /api (sem barra no final).
+Marque Production e Preview se quiser usar a mesma API nos dois ambientes.
+Salve e faça um novo deploy do frontend para a variável ser incorporada no build.
+
+O desenvolvimento local continua usando o proxy do Vite para http://localhost:3000.
+
+4) SOBRE CADASTRO E LOGIN
+A tela atual é demonstrativa: ela valida os campos no navegador, guarda o nome no
+LocalStorage e entra no aplicativo. Não existe rota de autenticação no backend e o e-mail
+ou a senha não são cadastrados. Portanto, não use dados/senhas reais nessa tela.
+
+5) PROGRESSÃO DE XP IMPLEMENTADA NESTA VERSÃO
+- Missão concluída pela primeira vez: +20 XP.
+- Conquista desbloqueada: bônus separado conforme recompensaXP no conquistas.JSON.
+- Cada 100 XP acumulados sobe um nível.
+- A barra superior mostra o XP dentro do nível atual e quanto falta para o próximo.
+- O nível é calculado no backend, não pela quantidade de conquistas.
+
+No estado de dados incluído neste ZIP há 290 XP, então a regra nova representa nível 3,
+com 90/100 XP para o nível 4.

@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env?.VITE_API_BASE || "/api";
+const API_BASE = (import.meta.env?.VITE_API_BASE || "/api").replace(/\/+$/, "");
 
 async function request(path, options = {}) {
   let response;
@@ -12,7 +12,7 @@ async function request(path, options = {}) {
     });
   } catch {
     throw new Error(
-      "Não foi possível conectar à API. Confira se o Express está rodando em localhost:3000.",
+      "Não foi possível conectar à API. Confira a URL configurada e se o backend está disponível.",
     );
   }
 

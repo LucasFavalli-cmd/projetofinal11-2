@@ -8,19 +8,16 @@ const PAGE_TITLES = {
   conquistas: 'Conquistas',
 }
 
-export default function TopBar({ activePage, progresso, conquistas = [], userName, onToggleMenu, onOpenSettings, onLogout }) {
+export default function TopBar({ activePage, progresso, userName, onToggleMenu, onOpenSettings, onLogout }) {
   const [dropdownOpen, setDropdownOpen] = useState(false)
-  const xpTotal = progresso?.xpTotal ?? 0
-  const nivel = progresso?.nivel ?? 0
-  const missoesConcluidas = Number(progresso?.missoesConcluidas ?? 0)
-  const proximaConquista = conquistas
-    .filter(conquista => !conquista.desbloqueada)
-    .sort((a, b) => Number(a.metaTarefas || 0) - Number(b.metaTarefas || 0))[0]
-  const meta = Number(proximaConquista?.metaTarefas || 0)
-  const percentual = meta > 0 ? Math.min(100, Math.round((missoesConcluidas / meta) * 100)) : 100
-  const textoProgresso = proximaConquista
-    ? `${missoesConcluidas} / ${meta} missões para ${proximaConquista.nome}`
-    : 'Todas as conquistas desbloqueadas'
+  const xpTotal = Number(progresso?.xpTotal ?? 0)
+  const nivel = Number(progresso?.nivel ?? 1)
+  const xpNoNivel = Number(progresso?.xpNoNivel ?? 0)
+  const xpParaProximoNivel = Number(progresso?.xpParaProximoNivel ?? 100)
+  const xpFaltando = Number(progresso?.xpFaltando ?? xpParaProximoNivel)
+  const proximoNivel = Number(progresso?.proximoNivel ?? nivel + 1)
+  const percentual = Number(progresso?.progressoNivelPercentual ?? 0)
+  const textoProgresso = `${xpNoNivel} / ${xpParaProximoNivel} XP · faltam ${xpFaltando} XP para o nível ${proximoNivel}`
 
   return (
     <header className="top-bar" id="topBar">
