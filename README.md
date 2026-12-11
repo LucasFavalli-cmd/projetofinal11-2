@@ -4,187 +4,250 @@ O **TaskFlow** é uma aplicação web de gerenciamento de tarefas que combina or
 
 ## 📌 Descrição do projeto
 
-O projeto foi desenvolvido como trabalho final do curso técnico de **Desenvolvimento de Sistemas**, com a proposta de criar um sistema que auxilie os usuários a organizar suas atividades, acompanhar suas obrigações e cumprir seus prazos.
+O projeto foi desenvolvido como trabalho final do curso técnico de **Desenvolvimento de Sistemas — 2º semestre**, com a proposta de criar uma aplicação web funcional utilizando React e JavaScript.
 
-Diferentemente de uma lista de tarefas convencional, o TaskFlow utiliza uma temática de jogo, na qual as atividades são apresentadas como missões. Ao concluir essas missões, o usuário pode acumular pontos de experiência (XP), evoluir de nível e desbloquear conquistas.
+No TaskFlow, as atividades são apresentadas como missões. Ao concluir uma missão pela primeira vez, o usuário recebe pontos de experiência (XP). Também é possível desbloquear conquistas, receber bônus de XP e avançar de nível.
 
 ## 🎯 Objetivo
 
-O principal objetivo do TaskFlow é facilitar a organização pessoal e auxiliar no gerenciamento de tarefas e prazos.
+O principal objetivo do TaskFlow é facilitar a organização pessoal, permitindo cadastrar atividades, acompanhar prazos, visualizar o andamento das missões e acompanhar o progresso do usuário.
 
-O sistema foi pensado para atender diferentes públicos, como estudantes, profissionais e pessoas que desejam organizar compromissos, metas pessoais, atividades de viagens e outras responsabilidades.
-
-A proposta é tornar a organização mais intuitiva, motivadora e interativa, utilizando elementos de jogos para incentivar o cumprimento das tarefas.
+O sistema foi pensado para estudantes, profissionais e pessoas que desejam organizar compromissos, metas pessoais e outras responsabilidades.
 
 ## 🛠️ Tecnologias e ferramentas utilizadas
 
 | Tecnologia / Ferramenta | Utilização |
 |---|---|
-| HTML5 | Estruturação das páginas da aplicação. |
+| HTML5 | Estrutura das interfaces. |
 | CSS3 | Estilização, identidade visual e responsividade. |
-| JavaScript (ES6+) | Implementação da lógica e interatividade. |
-| React | Construção da interface por meio de componentes. |
+| JavaScript (ES6+) | Lógica, validações e interatividade. |
+| React | Construção da interface por meio de componentes e estados. |
 | Node.js | Ambiente de execução do backend. |
 | Express.js | Criação do servidor e das rotas da API. |
-| JSON | Armazenamento local dos dados da aplicação. |
-| Figma | Prototipagem de alta fidelidade e planejamento visual. |
-| Trello | Organização das etapas e tarefas por meio de Kanban. |
+| JSON | Armazenamento dos dados principais em arquivos no backend. |
+| LocalStorage | Armazenamento, no navegador, de preferências e metadados visuais das missões. |
+| Vite | Ambiente de desenvolvimento e build do frontend. |
+| Figma | Prototipagem e planejamento visual. |
+| Trello | Organização das atividades por meio de quadro Kanban. |
 | Visual Studio Code | Ambiente de desenvolvimento. |
-| Git e GitHub | Controle de versão e compartilhamento do código. |
+| Git e GitHub | Controle de versão e colaboração. |
+| Vercel | Hospedagem do frontend. |
+| Render | Hospedagem do backend. |
 
 ## ⚙️ Funcionalidades
 
-### Gerenciamento de tarefas
+### Gerenciamento de missões
 
-- Cadastro de novas tarefas.
-- Listagem das tarefas cadastradas.
-- Edição das informações das tarefas.
-- Exclusão de tarefas.
-- Marcação de tarefas como concluídas.
-- Associação de tarefas a categorias.
-- Possibilidade de cadastrar tarefas sem categoria.
+- Cadastro, listagem, edição e exclusão de missões.
+- Marcação de missões como pendentes, em andamento ou concluídas.
+- Campos para nome, descrição, prioridade, categoria, data e horário de vencimento.
+- Opção de missão única ou recorrente, com frequência diária, semanal ou mensal.
+- Filtros e organização das missões por status e categoria.
+- Possibilidade de criar uma missão sem categoria.
 
 ### Gerenciamento de categorias
 
-- Criação de categorias personalizadas.
-- Listagem das categorias cadastradas.
-- Edição de categorias.
-- Exclusão de categorias.
-- Vinculação de tarefas às respectivas categorias.
-- Impedimento da exclusão de categorias que ainda estejam vinculadas a tarefas.
+- Criação, listagem, edição e exclusão de categorias personalizadas.
+- Associação de missões às categorias.
+- Possibilidade de manter missões sem categoria.
+- O backend impede a exclusão de uma categoria que ainda esteja vinculada a uma missão.
 
-### Gamificação e progressão
+### Dashboard
 
-- Recebimento de pontos de experiência (XP) ao concluir missões.
-- Contabilização das missões concluídas.
-- Evolução de nível conforme as conquistas desbloqueadas.
-- Desbloqueio de conquistas de acordo com metas de conclusão.
-- Recebimento de XP adicional pelas conquistas.
-- Registro das datas de desbloqueio.
-- Consulta do progresso do jogador.
+- Resumo da quantidade total de missões.
+- Consulta das missões concluídas e pendentes.
+- Exibição do nível, XP acumulado e progresso do jogador.
+- Resumo das conquistas desbloqueadas.
 
-### Validações e armazenamento
+### Conquistas, XP e níveis
 
-- Validação dos dados enviados à API.
-- Verificação da existência de tarefas e categorias.
+- Cada missão concluída pela primeira vez concede **20 XP**.
+- Conquistas são desbloqueadas conforme a quantidade de missões concluídas.
+- Cada conquista concede um bônus de XP separado, conforme sua recompensa.
+- A cada **100 XP acumulados**, o usuário avança um nível.
+- A interface apresenta o XP acumulado e o progresso necessário para alcançar o próximo nível.
+- O sistema registra as missões que já receberam pontuação para evitar conceder XP duplicado pela mesma missão.
+
+| Conquista | Meta de missões | Bônus de XP |
+|---|---:|---:|
+| Primeiro passo | 1 | 50 XP |
+| Persistência | 5 | 100 XP |
+| Mestre das missões | 10 | 200 XP |
+| Lenda do TaskFlow | 25 | 500 XP |
+
+### Configurações
+
+- Alternância entre tema claro e escuro.
+- Controle de sons e efeitos da interface.
+- Opção para mostrar ou ocultar os indicadores de XP e nível.
+- Controle das animações.
+- Preferência para notificações de conquistas.
+- Personalização do nome de exibição.
+- Escolha da tela inicial padrão entre Dashboard e Minhas Missões.
+
+### Validações e feedback
+
+- Validação dos campos obrigatórios dos formulários.
+- Verificação de dados enviados à API.
+- Verificação da existência de tarefas e categorias relacionadas.
+- Mensagens de confirmação, sucesso e erro para as ações do usuário.
 - Prevenção de pontuação duplicada para uma mesma missão.
-- Armazenamento dos dados em arquivos JSON, sem necessidade de banco de dados.
 
-## 🗂️ Organização do desenvolvimento
+## 🧩 Organização da aplicação
 
-O desenvolvimento foi organizado por meio de um quadro Kanban no Trello, permitindo acompanhar as etapas do projeto, desde o levantamento inicial das necessidades até os testes e ajustes finais.
+O projeto está dividido em duas partes principais:
 
-A prototipagem de alta fidelidade foi realizada no Figma, com a definição das telas, dos componentes e da identidade visual inspirada em jogos Pixel Art.
+- **Frontend (`React`):** interface, componentes, telas, formulários, navegação, estados e interação com o usuário.
+- **Backend (`Node.js` e `Express`):** servidor, rotas da API, validações, regras de negócio e leitura/escrita dos arquivos JSON.
 
-O trabalho foi dividido entre os integrantes:
+O frontend realiza requisições HTTP para a API do backend. No ambiente local, o Vite encaminha as requisições `/api` para o servidor Express na porta `3000`. Em produção, o frontend utiliza a URL pública do backend configurada pela variável `VITE_API_BASE`.
 
-- **Lara Sato:** desenvolvimento do backend, incluindo servidor, rotas da API, regras de negócio, validações, armazenamento JSON e sistema de progressão.
-- **Lucas Favalli:** desenvolvimento do frontend, incluindo a interface, os componentes visuais e a prototipagem no Figma.
+## 👥 Organização do desenvolvimento e divisão de responsabilidades
 
-## 🚀 Como executar o projeto
+O desenvolvimento foi acompanhado por um quadro Kanban no Trello, com atividades organizadas em etapas de planejamento, desenvolvimento, revisão e conclusão. A prototipagem de alta fidelidade foi realizada no Figma.
+
+As responsabilidades foram divididas entre os integrantes:
+
+- **Lara Sato:** desenvolvimento do backend, incluindo servidor, rotas da API, regras de negócio, validações, armazenamento em JSON e sistema de progressão.
+- **Lucas Favalli:** desenvolvimento do frontend, incluindo interface, componentes visuais, telas, interações e prototipagem no Figma.
+
+Durante o desenvolvimento, as funcionalidades eram testadas a cada etapa. Foram verificados os fluxos de criação, edição, exclusão e conclusão de missões, o gerenciamento de categorias, o cálculo de XP, o desbloqueio de conquistas, a comunicação entre frontend e backend e a adaptação da interface a diferentes tamanhos de tela. Os erros identificados eram corrigidos e as funcionalidades relacionadas eram testadas novamente para verificar a integridade da aplicação.
+
+## 🌿 Versionamento com Git e GitHub
+
+O repositório do projeto é organizado com a seguinte estratégia de branches, conforme a orientação do projeto final:
+
+| Branch | Finalidade |
+|---|---|
+| `main` | Versão estável do projeto, utilizada para publicação. |
+| `develop` | Integração e testes das funcionalidades antes da versão final. |
+| `feature/nome-da-funcionalidade` | Desenvolvimento isolado de cada funcionalidade. |
+
+Exemplos de branches de funcionalidades:
+
+- `feature/gerenciamento-missoes`
+- `feature/categorias`
+- `feature/conquistas-xp`
+- `feature/responsividade`
+- `feature/documentacao`
+
+O fluxo de trabalho previsto é desenvolver cada funcionalidade em uma branch `feature`, abrir um **Pull Request** para integrá-la à `develop`, testar a integração e, quando estiver estável, abrir um Pull Request de `develop` para `main`.
+
+> **Importante:** a descrição desta estratégia no README não cria as branches nem os Pull Requests automaticamente. Eles precisam existir no GitHub e ser utilizados durante o versionamento do projeto.
+
+## 🚀 Como executar o projeto localmente
 
 ### 1. Pré-requisitos
 
-Antes de iniciar, é necessário ter instalado:
-
-- [Node.js](https://nodejs.org/)
+- [Node.js](https://nodejs.org/) instalado.
 - npm (instalado junto com o Node.js).
-- [Git](https://git-scm.com/) (opcional, para clonar o repositório).
+- [Git](https://git-scm.com/) para clonar o repositório.
 
 ### 2. Clonar o repositório
 
-Abra o terminal e execute:
-
 ```bash
-git clone https://github.com/larasato-svg/ProjetoFinal--11-11.git
+git clone https://github.com/LucasFavalli-cmd/projetofinal11-2.git
+cd projetofinal11-2
 ```
 
-Entre na pasta do projeto:
+### 3. Iniciar o backend
 
-```bash
-cd ProjetoFinal--11-11
-```
-
-### 3. Executar o backend
-
-Abra um terminal e acesse a pasta do backend:
+Abra um terminal na pasta raiz do projeto e execute:
 
 ```bash
 cd taskflow/Backend
-```
-
-Instale as dependências:
-
-```bash
 npm install
-```
-
-Inicie o servidor em modo de desenvolvimento:
-
-```bash
 npm run dev
 ```
 
-O servidor será iniciado em:
+O backend ficará disponível localmente em:
 
 ```text
 http://localhost:3000
 ```
 
-A mensagem abaixo indica que a API está funcionando:
+A rota inicial deve responder com a mensagem `API do TaskFlow funcionando!`.
 
-```text
-Servidor rodando em http://localhost:3000
-```
+### 4. Iniciar o frontend
 
-### 4. Executar o frontend
-
-Em outro terminal, acesse a pasta que contém o `package.json` do frontend React.
-
-Instale as dependências:
+Abra **outro terminal** na pasta raiz do repositório (`projetofinal11-2`, onde está o `package.json` principal) e execute:
 
 ```bash
 npm install
-```
-
-Inicie a aplicação:
-
-```bash
 npm run dev
 ```
 
-O Vite exibirá no terminal o endereço local para acessar a aplicação pelo navegador.
+O Vite exibirá no terminal o endereço local para abrir o TaskFlow no navegador, normalmente `http://localhost:5173`.
 
-**Observação:** o backend e o frontend devem permanecer em execução simultaneamente para que a interface possa realizar requisições à API.
+Mantenha os dois terminais em execução enquanto utiliza a aplicação localmente: o frontend precisa do backend para consultar e salvar os dados principais.
+
+### 5. Gerar a versão de produção do frontend
+
+Na pasta raiz do projeto, execute:
+
+```bash
+npm run build
+```
+
+O Vite gera os arquivos de produção na pasta `dist`.
+
+## ☁️ Publicação
+
+A aplicação utiliza duas plataformas, cada uma responsável por uma parte do sistema:
+
+- **Frontend — Vercel:** hospeda a interface React que o usuário acessa.
+- **Backend — Render:** executa o servidor Express e disponibiliza a API.
+
+O serviço do backend no Render utiliza a pasta `taskflow/Backend`, com o comando de instalação `npm install` e o comando de inicialização `npm start`.
+
+No projeto do frontend no Vercel, a variável de ambiente abaixo aponta para a API publicada:
+
+```text
+VITE_API_BASE=https://taskflow-api-hyby.onrender.com/api
+```
+
+O endereço público do backend é:
+
+- https://taskflow-api-hyby.onrender.com
+
+**Link da aplicação publicada:** `INSERIR_AQUI_O_LINK_PUBLICO_DO_VERCEL`  
+**Link do protótipo no Figma:** `INSERIR_AQUI_O_LINK_PUBLICO_DO_FIGMA`
 
 ## 🔗 Rotas da API
 
-O backend disponibiliza as seguintes rotas para comunicação com o frontend:
-
 | Método HTTP | Rota | Descrição |
 |---|---|---|
-| GET | `/api/tarefas` | Lista as tarefas. |
-| POST | `/api/tarefas` | Cadastra uma tarefa. |
-| PUT | `/api/tarefas/:id` | Atualiza uma tarefa. |
-| DELETE | `/api/tarefas/:id` | Exclui uma tarefa. |
+| GET | `/` | Verifica se a API está funcionando. |
+| GET | `/api/tarefas` | Lista as missões. |
+| POST | `/api/tarefas` | Cadastra uma missão. |
+| PUT | `/api/tarefas/:id` | Atualiza uma missão. |
+| DELETE | `/api/tarefas/:id` | Exclui uma missão. |
 | GET | `/api/categorias` | Lista as categorias. |
 | POST | `/api/categorias` | Cadastra uma categoria. |
 | PUT | `/api/categorias/:id` | Atualiza uma categoria. |
 | DELETE | `/api/categorias/:id` | Exclui uma categoria. |
-| GET | `/api/conquistas` | Lista as conquistas. |
+| GET | `/api/conquistas` | Lista as conquistas e seus estados. |
 | GET | `/api/dashboard` | Consulta o resumo do dashboard. |
-| GET | `/api/dashboard/progresso` | Consulta o progresso do jogador. |
+| GET | `/api/dashboard/progresso` | Consulta o XP e o progresso do jogador. |
 
 ## 💾 Armazenamento de dados
 
-O projeto utiliza arquivos JSON para armazenar as informações, dispensando a utilização de um banco de dados externo.
+O backend utiliza arquivos JSON, sem banco de dados externo. Os arquivos ficam em `taskflow/Backend/ArmazenamentoDados/`:
 
-Os arquivos estão localizados na pasta `taskflow/Backend/ArmazenamentoDados/`:
+- `tarefas.JSON`: dados principais das missões.
+- `categorias.JSON`: categorias cadastradas.
+- `conquistas.JSON`: metas, recompensas e estados das conquistas.
+- `progresso.JSON`: XP acumulado, nível, quantidade de missões concluídas e identificadores das missões que já receberam pontuação.
 
-- `tarefas.JSON`: armazena as tarefas cadastradas.
-- `categorias.JSON`: armazena as categorias.
-- `conquistas.JSON`: armazena as conquistas e seus estados de desbloqueio.
-- `progresso.JSON`: armazena o XP, o nível, a quantidade de missões concluídas e as tarefas já pontuadas.
+O LocalStorage do navegador guarda preferências de interface, nome de exibição e metadados visuais das missões, como prioridade, data, horário e recorrência. Esses metadados locais pertencem ao navegador utilizado e não são sincronizados automaticamente entre dispositivos.
+
+**Observação sobre a hospedagem:** como os dados principais são gravados em arquivos no servidor, a permanência desses arquivos depende de armazenamento persistente configurado no provedor. Em um ambiente com sistema de arquivos temporário, os dados podem ser perdidos após reinicializações ou novos deploys.
+
+## ℹ️ Observações
+
+- A tela de boas-vindas/entrada é demonstrativa. A versão atual não implementa autenticação real de usuários nem cadastro de contas com e-mail e senha.
+- O projeto não utiliza banco de dados: os dados principais são armazenados nos arquivos JSON do backend.
+- A prioridade, data, horário e recorrência das missões são armazenados no LocalStorage do navegador; as informações centrais da missão são enviadas à API.
 
 ## 👥 Integrantes
 
@@ -192,14 +255,12 @@ Os arquivos estão localizados na pasta `taskflow/Backend/ArmazenamentoDados/`:
 - Lucas Favalli
 
 **Curso:** Técnico em Desenvolvimento de Sistemas — 2º semestre  
-**Instituição:** Senai Morvan Figueiredo - Mooca 
-**Professor(a):** Johnny Braga  
+**Instituição:** SENAI Morvan Figueiredo — Mooca  
+**Professor:** Johnny Braga de Oliveira  
 **Ano:** 2026
 
 ## 🙌 Considerações finais
 
-O TaskFlow foi desenvolvido com o propósito de demonstrar como a tecnologia e os elementos de gamificação podem ser combinados para tornar a organização de tarefas mais dinâmica e motivadora.
-
-O projeto também proporcionou a aplicação prática dos conhecimentos adquiridos durante o curso, envolvendo planejamento, prototipagem, desenvolvimento frontend e backend, organização de código, controle de versão e testes.
+O desenvolvimento do TaskFlow permitiu aplicar os conhecimentos do curso em planejamento, prototipagem, desenvolvimento frontend e backend, integração de API, manipulação de dados, versionamento com Git e GitHub e testes das funcionalidades.
 
 **TaskFlow — Cumpra suas tarefas assim como cumpre uma fase de jogo!** 🎮
